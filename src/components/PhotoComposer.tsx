@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { ComponentRef, useRef } from "react";
 import { Alert, Image, PixelRatio, StyleSheet, View } from "react-native";
 import TimestampOverlay from "@/components/TimestampOverlay";
 import { OUTPUT_WIDTH } from "@/constants/theme";
@@ -10,7 +10,7 @@ type Props = { job: CaptureJob; onDone: (id: number) => void };
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
 export default function PhotoComposer({ job, onDone }: Props) {
-  const viewRef = useRef<View>(null);
+  const viewRef = useRef<ComponentRef<typeof View>>(null);
   const shortSide = Math.min(job.photo.width, job.photo.height);
   const width = Math.min(OUTPUT_WIDTH, shortSide) / PixelRatio.get();
   const height = width * job.heightFactor;
