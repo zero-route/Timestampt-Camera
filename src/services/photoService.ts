@@ -1,6 +1,6 @@
 import { File, Paths } from "expo-file-system";
 import { saveToLibraryAsync } from "expo-media-library/legacy";
-import { RefObject } from "react";
+import { ComponentRef, RefObject } from "react";
 import { View } from "react-native";
 import { captureRef } from "react-native-view-shot";
 import { JPEG_QUALITY } from "@/constants/theme";
@@ -16,7 +16,7 @@ export function removeTempFile(uri: string) {
 }
 
 export async function composeAndSavePhoto(
-  compositionRef: RefObject<View | null>,
+  compositionRef: RefObject<ComponentRef<typeof View> | null>,
   gps: { latitude: number; longitude: number } | null,
   capturedAt: Date
 ): Promise<void> {
