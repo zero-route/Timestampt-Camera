@@ -1,6 +1,13 @@
+
 import { useState } from "react";
-import { Alert, StyleSheet, useWindowDimensions, View } from "react-native";
+import {
+  Alert,
+  StyleSheet,
+  useWindowDimensions,
+  View
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
 import CameraControls from "@/components/CameraControls";
 import CameraPreview from "@/components/CameraPreview";
 import PermissionGate from "@/components/PermissionGate";
@@ -8,12 +15,16 @@ import PhotoComposer from "@/components/PhotoComposer";
 import RatioBar from "@/components/RatioBar";
 import SettingsModal from "@/components/SettingsModal";
 import TimestampOverlay from "@/components/TimestampOverlay";
+
 import { COLORS, RATIOS } from "@/constants/theme";
+
 import { useCamera } from "@/hooks/useCamera";
 import { useCapture } from "@/hooks/useCapture";
 import { useClock } from "@/hooks/useClock";
 import { useLocation } from "@/hooks/useLocation";
+
 import { openGallery } from "@/services/openGallery";
+
 import { AspectKey } from "@/types/location";
 import { buildOverlayLines } from "@/utils/overlayLines";
 
@@ -22,58 +33,161 @@ const CONTROLS_HEIGHT = 122;
 function CameraContent() {
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
-  const [screenHeight, setScreenHeight] = useState(window.height);
+
+  const [screenHeight, setScreenHeight] = useState(
+    window.height
+  );
+
   const [ratio, setRatio] = useState<AspectKey>("4:3");
   const [note, setNote] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
+
   const now = useClock();
+
   const { gps, latest } = useLocation();
-  const { cameraRef, readyRef, facing, setCameraReady, toggleFacing } = useCamera();
+
+  const {
+    cameraRef,
+    readyRef,
+    facing,
+    setCameraReady,
+    toggleFacing
+  } = useCamera();
+
   const { job, capture, finish } = useCapture(cameraRef);
 
-  const heightFactor = RATIOS.find((item) => item.key === ratio)?.heightFactor ?? 4 / 3;
-  const frameWidth = Math.min(window.width, screenHeight / heightFactor);
+  const selectedRatio = RATIOS.find(
+    (item) => item.key === ratio
+  );
+
+  const heightFactor =
+    ratio === "FULL"
+      ? screenHeight / window.width
+      : selectedRatio?.heightFactor ?? 4 / 3;
+
+  const frameWidth =
+    ratio === "FULL"
+      ? window.width
+      : Math.min(
+          window.width,
+          screenHeight / heightFactor
+        );
+
   const frameHeight = frameWidth * heightFactor;
-  const controlsTop = screenHeight - insets.bottom - CONTROLS_HEIGHT;
-  const frameTop = Math.max(0, Math.min((screenHeight - frameHeight) / 2, controlsTop - frameHeight));
-  const lift = Math.max(0, frameTop + frameHeight - controlsTop);
+
+  const controlsTop =
+    screenHeight - insets.bottom - CONTROLS_HEIGHT;
+
+  const frameTop =
+    ratio === "FULL"
+      ? 0
+      : Math.max(
+          0,
+          Math.min(
+            (screenHeight - frameHeight) / 2,
+            controlsTop - frameHeight
+          )
+        );
+
+  const lift = Math.max(
+    0,
+    frameTop + frameHeight - controlsTop
+  );
 
   const shoot = () => {
     if (!readyRef.current) return;
+
     const capturedAt = new Date();
     const position = latest.current;
+
     capture({
       capturedAt,
       gps: position,
       heightFactor,
-      lines: buildOverlayLines(capturedAt, position, note)
+      lines: buildOverlayLines(
+        capturedAt,
+        position,
+        note
+      )
     });
   };
 
   const showGallery = () => {
-    openGallery().catch((error) => Alert.alert("Galeri tidak bisa dibuka", String(error)));
+    openGallery().catch((error) =>
+      Alert.alert(
+        "Galeri tidak bisa dibuka",
+        String(error)
+      )
+    );
   };
 
   return (
-    <View style={styles.root} onLayout={(event) => setScreenHeight(event.nativeEvent.layout.height)}>
-      {job && <PhotoComposer key={job.id} job={job} onDone={finish} />}
+    <View
+      style={styles.root}
+      onLayout={(event) =>
+        setScreenHeight(event.nativeEvent.layout.height)
+      }
+    >
+      {job && (
+        <PhotoComposer
+          key={job.id}
+          job={job}
+          onDone={finish}
+        />
+      )}
+
       <View style={styles.screen}>
         <View
           style={[
             styles.frame,
-            { top: frameTop, left: (window.width - frameWidth) / 2, width: frameWidth, height: frameHeight }
+            {
+              top: frameTop,
+              left: (window.width - frameWidth) / 2,
+              width: frameWidth,
+              height: frameHeight
+            }
           ]}
         >
-          <CameraPreview cameraRef={cameraRef} facing={facing} onReady={setCameraReady} />
-          <TimestampOverlay lines={buildOverlayLines(now, gps, note)} width={frameWidth} lift={lift} />
+          <CameraPreview
+            cameraRef={cameraRef}
+            facing={facing}
+            onReady={setCameraReady}
+          />
+
+          <TimestampOverlay
+            lines={buildOverlayLines(now, gps, note)}
+            width={frameWidth}
+            lift={lift}
+          />
         </View>
-        <View style={[styles.top, { top: insets.top + 8 }]}>
-          <RatioBar selected={ratio} onSelect={setRatio} onOpenSettings={() => setSettingsOpen(true)} />
+
+        <View
+          style={[
+            styles.top,
+            { top: insets.top + 8 }
+          ]}
+        >
+          <RatioBar
+            selected={ratio}
+            onSelect={setRatio}
+            onOpenSettings={() => setSettingsOpen(true)}
+          />
         </View>
-        <View style={[styles.bottom, { bottom: insets.bottom + 20 }]}>
-          <CameraControls onCapture={shoot} onFlip={toggleFacing} onGallery={showGallery} />
+
+        <View
+          style={[
+            styles.bottom,
+            { bottom: insets.bottom + 20 }
+          ]}
+        >
+          <CameraControls
+            onCapture={shoot}
+            onFlip={toggleFacing}
+            onGallery={showGallery}
+          />
         </View>
       </View>
+
       <SettingsModal
         visible={settingsOpen}
         note={note}
@@ -93,9 +207,27 @@ export default function CameraScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: COLORS.background },
-  screen: { ...StyleSheet.absoluteFill, backgroundColor: COLORS.background },
-  frame: { position: "absolute", overflow: "hidden" },
-  top: { position: "absolute", left: 0, right: 0, alignItems: "center" },
-  bottom: { position: "absolute", left: 0, right: 0 }
+  root: {
+    flex: 1,
+    backgroundColor: COLORS.background
+  },
+  screen: {
+    ...StyleSheet.absoluteFill,
+    backgroundColor: COLORS.background
+  },
+  frame: {
+    position: "absolute",
+    overflow: "hidden"
+  },
+  top: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    alignItems: "center"
+  },
+  bottom: {
+    position: "absolute",
+    left: 0,
+    right: 0
+  }
 });
