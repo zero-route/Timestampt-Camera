@@ -1,28 +1,30 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Pressable, StyleSheet, View } from "react-native";
 import { COLORS } from "@/constants/theme";
 
 type Props = {
   onCapture: () => void;
   onFlip: () => void;
-  busy: boolean;
-  disabled: boolean;
+  onGallery: () => void;
 };
 
-export default function CameraControls({ onCapture, onFlip, busy, disabled }: Props) {
+export default function CameraControls({ onCapture, onFlip, onGallery }: Props) {
   return (
     <View style={styles.container}>
-      <View style={styles.side} />
+      <Pressable onPress={onGallery} style={styles.side} accessibilityRole="button" accessibilityLabel="Galeri">
+        <MaterialCommunityIcons name="image-outline" size={32} color={COLORS.text} />
+      </Pressable>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Ambil foto"
-        onPress={onCapture}
-        disabled={busy || disabled}
-        style={[styles.shutterOuter, (busy || disabled) && styles.disabled]}
+        onPressIn={onCapture}
+        hitSlop={16}
+        style={styles.shutterOuter}
       >
-        <View style={styles.shutterInner} />
+        {({ pressed }) => <View style={[styles.shutterInner, pressed && styles.pressed]} />}
       </Pressable>
-      <Pressable onPress={onFlip} style={styles.side} accessibilityRole="button">
-        <Text style={styles.flip}>↻</Text>
+      <Pressable onPress={onFlip} style={styles.side} accessibilityRole="button" accessibilityLabel="Ganti kamera">
+        <MaterialCommunityIcons name="camera-flip-outline" size={32} color={COLORS.text} />
       </Pressable>
     </View>
   );
@@ -30,26 +32,30 @@ export default function CameraControls({ onCapture, onFlip, busy, disabled }: Pr
 
 const styles = StyleSheet.create({
   container: {
-    position: "absolute",
-    bottom: 34,
-    left: 0,
-    right: 0,
-    paddingHorizontal: 34,
+    width: "100%",
+    paddingHorizontal: 26,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between"
   },
-  side: { width: 54, height: 54, alignItems: "center", justifyContent: "center" },
-  flip: { color: "#FFFFFF", fontSize: 34, fontWeight: "300" },
-  shutterOuter: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    borderWidth: 4,
-    borderColor: "#FFFFFF",
+  side: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: COLORS.button,
     alignItems: "center",
     justifyContent: "center"
   },
-  shutterInner: { width: 60, height: 60, borderRadius: 30, backgroundColor: "#FFFFFF" },
-  disabled: { opacity: 0.45 }
+  shutterOuter: {
+    width: 82,
+    height: 82,
+    borderRadius: 41,
+    borderWidth: 4,
+    borderColor: "#FFFFFF",
+    backgroundColor: COLORS.button,
+    alignItems: "center",
+    justifyContent: "center"
+  },
+  shutterInner: { width: 66, height: 66, borderRadius: 33, backgroundColor: "#FFFFFF" },
+  pressed: { opacity: 0.5, transform: [{ scale: 0.92 }] }
 });
