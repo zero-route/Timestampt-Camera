@@ -1,5 +1,5 @@
 import { CameraView } from "expo-camera";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 import { RefObject } from "react";
 
 type Props = {
@@ -10,14 +10,13 @@ type Props = {
 
 export default function CameraPreview({ cameraRef, facing, onReady }: Props) {
   return (
-    <View style={StyleSheet.absoluteFill}>
-      <CameraView
-        ref={cameraRef}
-        style={StyleSheet.absoluteFill}
-        facing={facing}
-        onCameraReady={onReady}
-        animateShutter={false}
-      />
-    </View>
+    <CameraView
+      key={facing}
+      ref={cameraRef}
+      style={StyleSheet.absoluteFill}
+      facing={facing}
+      onCameraReady={onReady}
+      animateShutter={false}
+    />
   );
 }
