@@ -1,12 +1,11 @@
 {
   "expo": {
-    "name": "Kamera GPS Lapangan",
-    "slug": "kamera-gps-lapangan",
+    "name": "GPS Camera",
+    "slug": "GPS Camera",
     "scheme": "kameragps",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
     "plugins": [
       "expo-router",
       [
@@ -28,11 +27,18 @@
         {
           "photosPermission": "Izinkan aplikasi menyimpan foto ke galeri.",
           "savePhotosPermission": "Izinkan aplikasi menyimpan foto ke galeri.",
-          "isAccessMediaLocationEnabled": true
+          "isAccessMediaLocationEnabled": true,
+          "granularPermissions": [
+            "photo"
+          ]
         }
-      ]
+      ],
+      "expo-font",
+      "expo-status-bar"
     ],
-    "experiments": { "typedRoutes": true },
+    "experiments": {
+      "typedRoutes": true
+    },
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash.png",
@@ -59,7 +65,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#05080D"
-      }
+      },
+      "versionCode": 1
     }
   }
 }
