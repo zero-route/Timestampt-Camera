@@ -1,9 +1,61 @@
- {
+{
   "expo": {
-    "name": "Kamera GPS",
-    "slug": "kamera-gps",
+    "name": "Kamera GPS Lapangan",
+    "slug": "kamera-gps-lapangan",
+    "scheme": "kameragps",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Izinkan Kamera GPS Lapangan mengambil foto.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Izinkan aplikasi menggunakan lokasi saat aplikasi digunakan."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Izinkan aplikasi menyimpan foto ke galeri.",
+          "savePhotosPermission": "Izinkan aplikasi menyimpan foto ke galeri.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ]
+    ],
+    "experiments": { "typedRoutes": true },
     "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#05080D"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Kamera digunakan untuk mengambil foto dengan informasi GPS.",
+        "NSLocationWhenInUseUsageDescription": "Lokasi digunakan untuk menambahkan koordinat dan alamat pada foto.",
+        "NSPhotoLibraryAddUsageDescription": "Aplikasi menyimpan hasil foto ke galeri."
+      }
+    },
     "android": {
+      "package": "com.kameragps.lapangan",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#05080D"
