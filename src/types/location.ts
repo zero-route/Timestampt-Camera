@@ -1,3 +1,4 @@
+
 export type GPSData = {
   latitude: number;
   longitude: number;
@@ -6,7 +7,15 @@ export type GPSData = {
   address: string[];
 };
 
-export type AspectKey = "4:3" | "1:1" | "16:9";
+export type AspectKey =
+  | "4:3"
+  | "1:1"
+  | "3:2"
+  | "4:5"
+  | "9:16"
+  | "2:3"
+  | "5:4"
+  | "Full";
 
 export type Shot = {
   capturedAt: Date;
