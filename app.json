@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "GPS Camera",
-    "slug": "GPS Camera",
-    "scheme": "kameragps",
+    "name": "TimeStampt",
+    "slug": "TimeStampt",
+    "scheme": "TimeStampt",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -27,7 +27,6 @@
         {
           "photosPermission": "Izinkan aplikasi menyimpan foto ke galeri.",
           "savePhotosPermission": "Izinkan aplikasi menyimpan foto ke galeri.",
-          "isAccessMediaLocationEnabled": true,
           "granularPermissions": [
             "photo"
           ]
@@ -40,11 +39,6 @@
       "typedRoutes": true
     },
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#05080D"
-    },
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
