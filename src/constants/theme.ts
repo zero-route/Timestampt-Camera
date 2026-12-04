@@ -1,4 +1,3 @@
- 
 import { AspectKey } from "@/types/location";
 
 export const COLORS = {
@@ -22,7 +21,7 @@ export const RATIOS: { key: AspectKey; heightFactor: number | null }[] = [
   { key: "9:16", heightFactor: 16 / 9 },
   { key: "2:3", heightFactor: 3 / 2 },
   { key: "5:4", heightFactor: 4 / 5 },
-  { key: "FULL", heightFactor: null }
+  { key: "Full", heightFactor: null }
 ];
 
 export const OUTPUT_WIDTH = 2160;
