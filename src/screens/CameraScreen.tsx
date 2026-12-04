@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   Alert,
@@ -56,38 +55,27 @@ function CameraContent() {
 
   const { job, capture, finish } = useCapture(cameraRef);
 
-  const selectedRatio = RATIOS.find(
-    (item) => item.key === ratio
-  );
-
   const heightFactor =
-    ratio === "FULL"
-      ? screenHeight / window.width
-      : selectedRatio?.heightFactor ?? 4 / 3;
+    RATIOS.find((item) => item.key === ratio)?.heightFactor ??
+    screenHeight / window.width;
 
-  const frameWidth =
-    ratio === "FULL"
-      ? window.width
-      : Math.min(
-          window.width,
-          screenHeight / heightFactor
-        );
+  const frameWidth = Math.min(
+    window.width,
+    screenHeight / heightFactor
+  );
 
   const frameHeight = frameWidth * heightFactor;
 
   const controlsTop =
     screenHeight - insets.bottom - CONTROLS_HEIGHT;
 
-  const frameTop =
-    ratio === "FULL"
-      ? 0
-      : Math.max(
-          0,
-          Math.min(
-            (screenHeight - frameHeight) / 2,
-            controlsTop - frameHeight
-          )
-        );
+  const frameTop = Math.max(
+    0,
+    Math.min(
+      (screenHeight - frameHeight) / 2,
+      controlsTop - frameHeight
+    )
+  );
 
   const lift = Math.max(
     0,
