@@ -2,7 +2,7 @@
   "expo": {
     "name": "TimeStampt",
     "slug": "TimeStampt",
-    "scheme": "TimeStampt",
+    "scheme": "kameragps",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -58,9 +58,15 @@
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#05080D"
+        "backgroundColor": "#080A0E"
       },
       "versionCode": 1
+    },
+    "owner": "zero-routesdk",
+    "extra": {
+      "eas": {
+        "projectId": "32478a7b-e127-4dfb-9bdd-7257caeb94b7"
+      }
     }
   }
 }
