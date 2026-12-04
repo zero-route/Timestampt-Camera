@@ -53,6 +53,8 @@ const styles = StyleSheet.create({
     borderWidth: 4,
     borderColor: "#FFFFFF",
     backgroundColor: COLORS.button,
+    outlineWidth: 2,
+    outlineColor: COLORS.button,
     alignItems: "center",
     justifyContent: "center"
   },
