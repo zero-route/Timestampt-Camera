@@ -5,7 +5,7 @@ Aplikasi kamera GPS (Expo SDK 58, Expo Router, TypeScript).
 ## Fungsi
 - GPS berjalan sejak aplikasi dibuka (selama aplikasi terbuka di layar)
 - Overlay kanan bawah: waktu, koordinat DMS, kecamatan/kabupaten/kode pos, negara, catatan opsional
-- Rasio 4:3, 1:1, 16:9 dengan preview sesuai hasil foto
+- Rasio 4:3, 1:1, 3:2, 4:5, 9:16, 2:3, 5:4, Full (geser bar rasio), preview sesuai hasil foto
 - Tombol `...` untuk mengisi catatan, tombol galeri, tombol ganti kamera
 - Foto tersimpan ke galeri bersama teks overlay
 - EXIF hanya berisi koordinat GPS dan waktu pengambilan
@@ -21,14 +21,8 @@ npx expo install --fix
 npm run typecheck
 ```
 
-## Build pertama (sekali saja)
-```bash
-npx eas-cli@latest login
-npx eas-cli@latest init
-npm run build:apk
-```
-
-Build pertama dijalankan dari terminal agar proyek Expo dan kunci tanda tangan Android dibuat. Setelah itu, simpan perubahan `app.json` (berisi `projectId`) dan `package-lock.json` ke repository.
+## Proyek Expo
+Proyek `@zero-routesdk/TimeStampt` dan kunci tanda tangan Android sudah dibuat. `projectId` tersimpan di `app.json`, jangan dihapus.
 
 ## Build lewat GitHub Actions
 1. Buat access token di akun Expo.
@@ -51,4 +45,4 @@ Workflow `CI - Kamera GPS` menjalankan cek TypeScript setiap push atau pull requ
 - Catatan tidak disimpan setelah aplikasi ditutup.
 
 ## Pengujian
-Belum diuji pada perangkat. Sebelum dipakai di lapangan, uji di HP dan periksa EXIF hasil foto.
+Versi awal sudah berjalan di Android. Setelah menambah fitur, sebelum dipakai di lapangan, uji di HP dan periksa EXIF hasil foto.
