@@ -11,7 +11,6 @@ app/index.tsx
 assets/adaptive-icon.png
 assets/icon.png
 eas.json
-package-lock.json
 package.json
 src/components/CameraControls.tsx
 src/components/CameraPreview.tsx
