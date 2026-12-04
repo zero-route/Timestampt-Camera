@@ -17,7 +17,9 @@ src/components/CameraPreview.tsx
 src/components/PermissionGate.tsx
 src/components/PhotoComposer.tsx
 src/components/RatioBar.tsx
+src/components/RatioMask.tsx
 src/components/SettingsModal.tsx
+src/components/ShutterBlink.tsx
 src/components/TimestampOverlay.tsx
 src/constants/theme.ts
 src/hooks/useCamera.ts
