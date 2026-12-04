@@ -23,6 +23,6 @@ export default function TimestampOverlay({ lines, width, lift = 0 }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { position: "absolute", alignItems: "flex-end" },
+  container: { position: "absolute" },
   line: { color: "#FFFFFF", textAlign: "right", textShadowColor: "rgba(0,0,0,0.75)" }
 });
