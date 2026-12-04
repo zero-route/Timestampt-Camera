@@ -12,7 +12,9 @@ import CameraPreview from "@/components/CameraPreview";
 import PermissionGate from "@/components/PermissionGate";
 import PhotoComposer from "@/components/PhotoComposer";
 import RatioBar from "@/components/RatioBar";
+import RatioMask from "@/components/RatioMask";
 import SettingsModal from "@/components/SettingsModal";
+import ShutterBlink from "@/components/ShutterBlink";
 import TimestampOverlay from "@/components/TimestampOverlay";
 
 import { COLORS, RATIOS } from "@/constants/theme";
@@ -28,6 +30,7 @@ import { AspectKey } from "@/types/location";
 import { buildOverlayLines } from "@/utils/overlayLines";
 
 const CONTROLS_HEIGHT = 122;
+const SENSOR_FACTOR = 4 / 3;
 
 function CameraContent() {
   const insets = useSafeAreaInsets();
@@ -40,6 +43,7 @@ function CameraContent() {
   const [ratio, setRatio] = useState<AspectKey>("4:3");
   const [note, setNote] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [shots, setShots] = useState(0);
 
   const now = useClock();
 
@@ -82,8 +86,23 @@ function CameraContent() {
     frameTop + frameHeight - controlsTop
   );
 
+  const cameraHeight = Math.max(
+    frameHeight,
+    frameWidth * SENSOR_FACTOR
+  );
+
+  const frameBox = {
+    position: "absolute" as const,
+    top: frameTop,
+    left: (window.width - frameWidth) / 2,
+    width: frameWidth,
+    height: frameHeight
+  };
+
   const shoot = () => {
     if (!readyRef.current) return;
+
+    setShots((count) => count + 1);
 
     const capturedAt = new Date();
     const position = latest.current;
@@ -127,12 +146,12 @@ function CameraContent() {
       <View style={styles.screen}>
         <View
           style={[
-            styles.frame,
+            styles.camera,
             {
-              top: frameTop,
+              top: frameTop + (frameHeight - cameraHeight) / 2,
               left: (window.width - frameWidth) / 2,
               width: frameWidth,
-              height: frameHeight
+              height: cameraHeight
             }
           ]}
         >
@@ -141,13 +160,27 @@ function CameraContent() {
             facing={facing}
             onReady={setCameraReady}
           />
+        </View>
 
+        <RatioMask
+          frameTop={frameTop}
+          frameBottom={frameTop + frameHeight}
+        />
+
+        <ShutterBlink count={shots} style={frameBox} />
+
+        <View pointerEvents="none" style={frameBox}>
           <TimestampOverlay
             lines={buildOverlayLines(now, gps, note)}
             width={frameWidth}
             lift={lift}
           />
         </View>
+
+        <View
+          pointerEvents="none"
+          style={[styles.scrim, { height: insets.top }]}
+        />
 
         <View
           style={[
@@ -201,9 +234,16 @@ const styles = StyleSheet.create({
   },
   screen: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: COLORS.background
+    backgroundColor: COLORS.backdrop
   },
-  frame: {
+  scrim: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: COLORS.scrim
+  },
+  camera: {
     position: "absolute",
     overflow: "hidden"
   },
