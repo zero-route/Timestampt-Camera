@@ -12,7 +12,9 @@ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() 
 export default function PhotoComposer({ job, onDone }: Props) {
   const viewRef = useRef<ComponentRef<typeof View>>(null);
   const shortSide = Math.min(job.photo.width, job.photo.height);
-  const width = Math.min(OUTPUT_WIDTH, shortSide) / PixelRatio.get();
+  const longSide = Math.max(job.photo.width, job.photo.height);
+  const pixelWidth = Math.floor(Math.min(OUTPUT_WIDTH, shortSide, longSide / job.heightFactor));
+  const width = pixelWidth / PixelRatio.get();
   const height = width * job.heightFactor;
 
   const fail = (error: unknown) => {
