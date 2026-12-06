@@ -1,4 +1,3 @@
-
 export type GPSData = {
   latitude: number;
   longitude: number;
@@ -16,6 +15,20 @@ export type AspectKey =
   | "2:3"
   | "5:4"
   | "Full";
+
+export type ManualFields = {
+  day: string;
+  month: string;
+  year: string;
+  hour: string;
+  minute: string;
+  second: string;
+  latitude: string;
+  longitude: string;
+  street: string;
+  district: string;
+  regency: string;
+};
 
 export type Shot = {
   capturedAt: Date;
