@@ -6,15 +6,6 @@ type Props = { frameTop: number; frameBottom: number };
 
 const DURATION = 260;
 
-function Glass() {
-  return (
-    <>
-      <View style={styles.sheenWide} />
-      <View style={styles.sheenThin} />
-    </>
-  );
-}
-
 export default function RatioMask({ frameTop, frameBottom }: Props) {
   const top = useRef(new Animated.Value(frameTop)).current;
   const bottom = useRef(new Animated.Value(frameBottom)).current;
@@ -34,12 +25,8 @@ export default function RatioMask({ frameTop, frameBottom }: Props) {
 
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <Animated.View style={[styles.panel, styles.upper, { height: top }]}>
-        <Glass />
-      </Animated.View>
-      <Animated.View style={[styles.panel, styles.lower, { top: bottom }]}>
-        <Glass />
-      </Animated.View>
+      <Animated.View style={[styles.panel, styles.upper, { height: top }]} />
+      <Animated.View style={[styles.panel, styles.lower, { top: bottom }]} />
     </View>
   );
 }
@@ -49,28 +36,8 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 0,
     right: 0,
-    overflow: "hidden",
-    backgroundColor: COLORS.glass,
-    borderColor: COLORS.glassEdge
+    backgroundColor: COLORS.background
   },
-  upper: { top: 0, borderBottomWidth: 1.5 },
-  lower: { bottom: 0, borderTopWidth: 1.5 },
-  sheenWide: {
-    position: "absolute",
-    top: -120,
-    bottom: -120,
-    left: "8%",
-    width: "30%",
-    backgroundColor: COLORS.glassSheen,
-    transform: [{ rotate: "24deg" }]
-  },
-  sheenThin: {
-    position: "absolute",
-    top: -120,
-    bottom: -120,
-    left: "48%",
-    width: "7%",
-    backgroundColor: COLORS.glassSheen,
-    transform: [{ rotate: "24deg" }]
-  }
+  upper: { top: 0 },
+  lower: { bottom: 0 }
 });
