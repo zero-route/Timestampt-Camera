@@ -1,4 +1,4 @@
- # Kamera GPS Lapangan
+# Kamera GPS Lapangan
 
 Aplikasi kamera GPS (Expo SDK 58, Expo Router, TypeScript).
 
@@ -6,8 +6,9 @@ Aplikasi kamera GPS (Expo SDK 58, Expo Router, TypeScript).
 - GPS berjalan sejak aplikasi dibuka (selama aplikasi terbuka di layar)
 - Overlay kanan bawah: waktu, koordinat DMS, kecamatan/kabupaten/kode pos, negara, catatan opsional
 - Rasio 4:3, 1:1, 3:2, 4:5, 9:16, 2:3, 5:4, Full (geser bar rasio), preview sesuai hasil foto
-- Area di luar rasio bergaya kaca perak (hiasan, tidak ikut tersimpan) dengan animasi saat ganti rasio
+- Area di luar rasio berwarna hitam, bergeser dengan animasi saat ganti rasio
 - Kedip cepat satu kali saat shutter ditekan
+- Pengaturan Auto (data realtime) atau Manual (tanggal, jam, koordinat, jalan, kecamatan, kabupaten); mode Manual juga dipakai untuk EXIF dan nama file, jam manual berjalan maju
 - Tombol `...` untuk mengisi catatan, tombol galeri, tombol ganti kamera
 - Foto tersimpan ke galeri bersama teks overlay
 - EXIF hanya berisi koordinat GPS dan waktu pengambilan
