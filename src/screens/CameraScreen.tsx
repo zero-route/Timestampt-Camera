@@ -22,6 +22,7 @@ import { COLORS, RATIOS } from "@/constants/theme";
 import { useCamera } from "@/hooks/useCamera";
 import { useCapture } from "@/hooks/useCapture";
 import { useClock } from "@/hooks/useClock";
+import { useDataSource } from "@/hooks/useDataSource";
 import { useLocation } from "@/hooks/useLocation";
 
 import { openGallery } from "@/services/openGallery";
@@ -45,9 +46,12 @@ function CameraContent() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [shots, setShots] = useState(0);
 
-  const now = useClock();
+  const autoNow = useClock();
 
-  const { gps, latest } = useLocation();
+  const { gps: autoGps, latest } = useLocation();
+
+  const { manualMode, now, gps, fields, snapshot, apply } =
+    useDataSource(autoNow, autoGps, latest);
 
   const {
     cameraRef,
@@ -104,8 +108,7 @@ function CameraContent() {
 
     setShots((count) => count + 1);
 
-    const capturedAt = new Date();
-    const position = latest.current;
+    const { capturedAt, gps: position } = snapshot();
 
     capture({
       capturedAt,
@@ -207,7 +210,10 @@ function CameraContent() {
       <SettingsModal
         visible={settingsOpen}
         note={note}
+        manualMode={manualMode}
+        fields={fields}
         onChangeNote={setNote}
+        onApply={apply}
         onClose={() => setSettingsOpen(false)}
       />
     </View>
