@@ -4,18 +4,13 @@ export const COLORS = {
   background: "#000000",
   surface: "#12161E",
   surfaceAlt: "#1D2330",
-  bar: "rgba(12,30,52,0.82)",
+  bar: "rgba(12,30,52,0.62)",
   button: "rgba(14,18,26,0.82)",
   text: "#FFFFFF",
   muted: "#8B98A8",
   accent: "#1A82FF",
   border: "rgba(255,255,255,0.28)",
-  danger: "#FF5B68",
-  backdrop: "#8E97A5",
-  glass: "rgba(219,225,233,0.58)",
-  glassSheen: "rgba(255,255,255,0.16)",
-  glassEdge: "rgba(255,255,255,0.9)",
-  scrim: "rgba(0,0,0,0.38)"
+  danger: "#FF5B68"
 };
 
 export const RATIOS: { key: AspectKey; heightFactor: number | null }[] = [
