@@ -178,11 +178,6 @@ function CameraContent() {
         </View>
 
         <View
-          pointerEvents="none"
-          style={[styles.scrim, { height: insets.top }]}
-        />
-
-        <View
           style={[
             styles.top,
             { top: insets.top + 8 }
@@ -234,14 +229,7 @@ const styles = StyleSheet.create({
   },
   screen: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: COLORS.backdrop
-  },
-  scrim: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: COLORS.scrim
+    backgroundColor: COLORS.background
   },
   camera: {
     position: "absolute",
