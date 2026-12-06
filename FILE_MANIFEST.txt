@@ -25,6 +25,7 @@ src/constants/theme.ts
 src/hooks/useCamera.ts
 src/hooks/useCapture.ts
 src/hooks/useClock.ts
+src/hooks/useDataSource.ts
 src/hooks/useLocation.ts
 src/screens/CameraScreen.tsx
 src/services/exif.ts
@@ -35,5 +36,6 @@ src/types/location.ts
 src/utils/addressFormatter.ts
 src/utils/coordinateFormatter.ts
 src/utils/dateFormatter.ts
+src/utils/manualData.ts
 src/utils/overlayLines.ts
 tsconfig.json
