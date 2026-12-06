@@ -13,6 +13,10 @@ function toDMS(value: number, positive: string, negative: string): string {
   return `${degrees}°${minutes}'${seconds}"${value >= 0 ? positive : negative}`;
 }
 
+export function formatCoordinatesDecimal(value: number): string {
+  return value.toFixed(6);
+}
+
 export function formatCoordinatesDMS(latitude: number, longitude: number): string {
   return `${toDMS(latitude, "N", "S")} ${toDMS(longitude, "E", "W")}`;
 }
