@@ -24,6 +24,7 @@ import { useCapture } from "@/hooks/useCapture";
 import { useClock } from "@/hooks/useClock";
 import { useDataSource } from "@/hooks/useDataSource";
 import { useLocation } from "@/hooks/useLocation";
+import { useVolumeShutter } from "@/hooks/useVolumeShutter";
 
 import { openGallery } from "@/services/openGallery";
 
@@ -121,6 +122,8 @@ function CameraContent() {
       )
     });
   };
+
+  useVolumeShutter(shoot, !settingsOpen);
 
   const showGallery = () => {
     openGallery().catch((error) =>
