@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import CameraControls from "@/components/CameraControls";
 import CameraPreview from "@/components/CameraPreview";
+import FlashButton from "@/components/FlashButton";
 import PermissionGate from "@/components/PermissionGate";
 import PhotoComposer from "@/components/PhotoComposer";
 import RatioBar from "@/components/RatioBar";
@@ -28,7 +29,7 @@ import { useVolumeShutter } from "@/hooks/useVolumeShutter";
 
 import { openGallery } from "@/services/openGallery";
 
-import { AspectKey } from "@/types/location";
+import { AspectKey, FlashMode } from "@/types/location";
 import { buildOverlayLines } from "@/utils/overlayLines";
 
 const CONTROLS_HEIGHT = 122;
@@ -46,6 +47,7 @@ function CameraContent() {
   const [note, setNote] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [shots, setShots] = useState(0);
+  const [flash, setFlash] = useState<FlashMode>("off");
 
   const autoNow = useClock();
 
@@ -164,6 +166,7 @@ function CameraContent() {
           <CameraPreview
             cameraRef={cameraRef}
             facing={facing}
+            flash={flash}
             onReady={setCameraReady}
           />
         </View>
@@ -194,6 +197,15 @@ function CameraContent() {
             onSelect={setRatio}
             onOpenSettings={() => setSettingsOpen(true)}
           />
+        </View>
+
+        <View
+          style={[
+            styles.flash,
+            { top: insets.top + 64 }
+          ]}
+        >
+          <FlashButton mode={flash} onChange={setFlash} />
         </View>
 
         <View
@@ -249,6 +261,10 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     alignItems: "center"
+  },
+  flash: {
+    position: "absolute",
+    left: 16
   },
   bottom: {
     position: "absolute",
