@@ -11,7 +11,7 @@ type Props = {
 export default function CameraControls({ onCapture, onFlip, onGallery }: Props) {
   return (
     <View style={styles.container}>
-      <Pressable onPress={onGallery} style={styles.side} accessibilityRole="buttn" accessibilityLabel="Galeri">
+      <Pressable onPress={onGallery} style={styles.side} accessibilityRole="button" accessibilityLabel="Galeri">
         <MaterialCommunityIcons name="image-outline" size={32} color={COLORS.text} />
       </Pressable>
       <Pressable
